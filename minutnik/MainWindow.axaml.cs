@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -16,6 +17,7 @@ public partial class MainWindow : Window
     private bool _hasStartedCurrentPhase;
     private int _remainingSeconds = 25 * 60;
     private int _cycles;
+    private readonly List<string> _history = new();
 
     public MainWindow()
     {
@@ -122,6 +124,8 @@ public partial class MainWindow : Window
             if (_isWorkPhase)
             {
                 _cycles++;
+                _history.Add($"{DateTime.Now:HH:mm} — cykl {_cycles}");
+                HistoryList.ItemsSource = _history.ToArray();
                 CyclesText.Text = $"Skończone cykle: {_cycles}";
 
                 _isWorkPhase = false;

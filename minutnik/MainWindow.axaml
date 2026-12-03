@@ -61,5 +61,7 @@
                    Text="Skończone cykle: 0"
                    FontSize="16"
                    HorizontalAlignment="Center" />
+
+        <ListBox Name="HistoryList" MaxHeight="150" />
     </StackPanel>
 </Window>
